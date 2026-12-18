@@ -75,6 +75,37 @@
         ]
       }
     ],
+    "stats": {
+      "title": "2026 in numbers",
+      "items": [
+        {
+          "value": "29",
+          "label": "Repos created on GitHub"
+        },
+        {
+          "value": "211",
+          "label": "Commits on GitHub"
+        },
+        {
+          "value": "16",
+          "label": "Pull requests opened"
+        },
+        {
+          "value": "190",
+          "label": "Deployments on Vercel, in the top 16% of Vercel deployers"
+        },
+        {
+          "value": "125",
+          "label": "Deployments in October, my busiest month"
+        },
+        {
+          "value": "29",
+          "label": "Days I deployed, with a 5-day longest streak"
+        }
+      ],
+      "languages": "Most used languages: JavaScript and Vue (8 repos each), HTML (6) and Python (3).",
+      "source": "GitHub figures from GitHub search on December 18, 2026, counting commits on each repo's main branch. Vercel figures from my Vercel 2026 year in review."
+    },
     "contact": {
       "email": "",
       "github": "https://github.com/kdrolle594",

@@ -256,3 +256,31 @@ main:focus, section:focus { outline: none; }
   .home { font-size: 1.2rem; }
   .site-header nav a { padding: 0.6rem 0.35rem; }
 }
+
+/* ---------- 2026 in numbers ---------- */
+/* Read like a chart's legend: figure in the chart's italic, label beneath. */
+.stats { background: var(--white); border-bottom: 1px solid var(--rule); padding: var(--space-4) 0; }
+.stats h2 { font-size: clamp(1.75rem, 3.5vw, 2.25rem); }
+.stat-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0; margin: var(--space-2) 0 var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 40rem) { .stat-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .stat-list { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.stat-list div {
+  display: flex; flex-direction: column-reverse; justify-content: flex-end;
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 64rem) {
+  .stat-list div { border-bottom: 0; padding-left: var(--space-2); border-left: 1px solid var(--rule); }
+  .stat-list div:first-child { border-left: 0; padding-left: 0; }
+}
+.stat-list dd {
+  margin: 0; font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(2.25rem, 5vw, 3rem); line-height: 1.05; color: var(--channel);
+}
+.stat-list dt { font-size: 1rem; line-height: 1.4; color: var(--muted); margin-top: 0.35rem; max-width: 16ch; }
+.stat-langs { font-weight: 600; }
+.stat-source { font-size: 1rem; color: var(--muted); }

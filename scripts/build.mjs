@@ -187,6 +187,18 @@ function home() {
   <p class="coords" aria-hidden="true">26°32′N 78°42′W</p>
 </section>`;
 
+  const st = site.stats;
+  const stats = st && st.items && st.items.length ? `<section class="stats" aria-labelledby="stats-title">
+  <div class="wrap">
+    <h2 id="stats-title">${esc(st.title)}</h2>
+    <dl class="stat-list">
+      ${st.items.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('\n      ')}
+    </dl>
+    ${st.languages ? `<p class="stat-langs">${esc(st.languages)}</p>` : ''}
+    ${st.source ? `<p class="stat-source">${esc(st.source)}</p>` : ''}
+  </div>
+</section>` : '';
+
   const about = `<section id="about" class="section about" aria-labelledby="about-title" tabindex="-1">
   <div class="wrap about-grid">
     <div class="prose">
@@ -239,7 +251,7 @@ ${list.map(card).join('\n')}
     description: site.tagline,
     rel: '',
     canonical: site.baseUrl + '/',
-    body: [hero, about, work, contact].join('\n'),
+    body: [hero, stats, about, work, contact].join('\n'),
   });
 }
 

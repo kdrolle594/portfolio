@@ -50,3 +50,7 @@ The build stops with a clear message if a project is missing a required field, u
 ## Contact details
 
 Set `site.contact.email` and `site.contact.linkedin` in `data/projects.json`. Empty values are left off the page.
+
+## 2026 in numbers
+
+The strip under the header comes from `site.stats` in `data/projects.json`. Each item is a `value` and a `label`. Update the numbers there, or delete `stats` to hide the strip.
