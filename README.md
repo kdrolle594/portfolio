@@ -55,3 +55,8 @@ Set `site.contact.email` and `site.contact.github` in `data/projects.json`. To a
 ## 2026 in numbers
 
 The strip under the header comes from `site.stats` in `data/projects.json`. Each item is a `value` and a `label`. Update the numbers there, or delete `stats` to hide the strip.
+
+## Look
+
+- Palette: Dark Teal `#023C40` for text, Light Cyan `#E1FAF9` for the page, Brick Ember `#C20114` only for links, buttons and small accents, and Dusty Mauve `#827081` for lines. Small muted text uses a darker mauve, `#6E5D6D`, so it passes WCAG AA.
+- The hero map of Grand Bahama comes from the [Simplemaps](https://simplemaps.com) Bahamas map (free for commercial use). The West Grand Bahama, City of Freeport and East Grand Bahama districts were merged into one outline and simplified into `data/grand-bahama.json`.

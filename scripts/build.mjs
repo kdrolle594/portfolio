@@ -55,7 +55,7 @@ function ring(cx, cy, r, stretch, waves, jitter, rand) {
 
 // Depth chart: land in the middle, shallow banks around it, contour lines further out, a few soundings.
 const varColors = { ink: 'var(--ink)', contour: 'var(--contour)', mid: 'var(--mid)', shoal: 'var(--shoal)', shoal2: 'var(--shoal-2)', land: 'var(--land)' };
-const hexColors = { ink: '#10293A', contour: '#8DB4B8', mid: '#DCEFEC', shoal: '#BFE3DD', shoal2: '#A3D6CE', land: '#E9DBA8' };
+const hexColors = { ink: '#023C40', contour: '#827081', mid: '#C6EFEC', shoal: '#A5DEDB', shoal2: '#84CBC8', land: '#EEE6EC' };
 
 function chart({ seed, w, h, cx, cy, size, stretch, rings, className = '', colors = varColors }) {
   const rand = rng(seed);
@@ -81,7 +81,7 @@ function chart({ seed, w, h, cx, cy, size, stretch, rings, className = '', color
 }
 
 // Standalone cover files carry their own colors so they work as <img>.
-const coverBg = '<rect width="100%" height="100%" fill="#F7FAF9"/>';
+const coverBg = '<rect width="100%" height="100%" fill="#F0FDFC"/>';
 function coverSvg(slug) {
   const rand = rng(slug + '-pos');
   const svg = chart({
@@ -91,41 +91,35 @@ function coverSvg(slug) {
   });
   return svg
     .replace('aria-hidden="true" focusable="false">', `>${coverBg}`)
-    .replace('<g class="soundings">', '<g font-family="Georgia, serif" font-style="italic" font-size="15" fill="#5C7380">');
+    .replace('<g class="soundings">', '<g font-family="Georgia, serif" font-style="italic" font-size="15" fill="#6E5D6D">');
 }
 
-// Grand Bahama from real coastline data (Natural Earth 1:10m), drawn as a depth chart.
+// Grand Bahama from the Simplemaps Bahamas map (free for commercial use), drawn as a depth chart.
 // The shallow bands are the coastline stroked at growing widths, so they follow the real shore.
 function grandBahamaMap() {
+  // Outline: West Grand Bahama, City of Freeport and East Grand Bahama from the Simplemaps
+  // Bahamas SVG, merged into one shape and simplified (see data/grand-bahama.json).
   const gb = JSON.parse(readFileSync(join(root, 'data/grand-bahama.json'), 'utf8'));
-  const lat0 = 26.65 * Math.PI / 180;
-  const all = gb.rings.flat();
-  const minLon = Math.min(...all.map((p) => p[0])), maxLat = Math.max(...all.map((p) => p[1]));
-  const maxLon = Math.max(...all.map((p) => p[0])), minLat = Math.min(...all.map((p) => p[1]));
-  const S = 1000 / ((maxLon - minLon) * Math.cos(lat0));
-  const pad = 130;
-  const X = (lon) => pad + (lon - minLon) * Math.cos(lat0) * S;
-  const Y = (lat) => pad + (maxLat - lat) * S;
-  const w = Math.round(X(maxLon) + pad), h = Math.round(Y(minLat) + pad);
-  let length = 0;
-  const d = gb.rings.map((r) => r.map((p, i) => {
-    if (i) length += Math.hypot(X(p[0]) - X(r[i - 1][0]), Y(p[1]) - Y(r[i - 1][1]));
-    return `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`;
-  }).join('') + 'Z').join('');
-  // Outer to inner: [band width, band fill]. A thin line marks the edge of each band.
+  const S = 1000 / gb.width, pad = 140;
+  const X = (x) => pad + x * S, Y = (y) => pad + y * S;
+  const w = Math.round(1000 + 2 * pad), h = Math.round(gb.height * S + 2 * pad);
+  const d = gb.rings.map((r) => r.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('') + 'Z').join('');
+  // Outer to inner: [band width, band fill]. A thin mauve line marks the edge of each band.
   const bands = [[220, 'var(--paper)'], [160, 'var(--paper)'], [110, 'var(--mid)'], [66, 'var(--shoal)'], [30, 'var(--shoal-2)']];
   const layers = bands.map(([bw, fill], i) =>
     `<g class="band" style="--i:${i}"><use href="#gb" style="fill:${fill};stroke:var(--contour);stroke-width:${bw + 2}"/><use href="#gb" style="fill:${fill};stroke:${fill};stroke-width:${bw}"/></g>`
   ).join('');
   // Soundings: a few depths north and south of the island, deeper further out.
-  const marks = [[-78.85, 1, 34], [-78.55, -1, 72], [-78.3, 1, 96], [-78.1, -1, 50], [-78.75, -1, 100], [-78.4, 1, 46]];
-  const soundings = marks.map(([lon, side, off]) => {
-    const near = all.filter((p) => Math.abs(p[0] - lon) < 0.04).map((p) => Y(p[1]));
-    const edge = side > 0 ? Math.min(...near) : Math.max(...near);
-    const y = edge - side * off;
-    return `<text x="${X(lon).toFixed(0)}" y="${y.toFixed(0)}">${Math.round(off / 9)}</text>`;
+  const pts = gb.rings[0];
+  const marks = [[0.12, 1, 34], [0.35, -1, 72], [0.55, 1, 96], [0.82, -1, 50], [0.2, -1, 100], [0.68, 1, 46]];
+  const soundings = marks.map(([fx, side, off]) => {
+    const x = fx * gb.width;
+    const near = pts.filter((p) => Math.abs(p[0] - x) < gb.width * 0.03).map((p) => Y(p[1]));
+    if (!near.length) return '';
+    const y = (side > 0 ? Math.min(...near) : Math.max(...near)) - side * off;
+    return `<text x="${X(x).toFixed(0)}" y="${y.toFixed(0)}">${Math.round(off / 9)}</text>`;
   }).join('');
-  return `<svg class="hero-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><defs><path id="gb" d="${d}" stroke-linejoin="round"/></defs>${layers}<g class="soundings">${soundings}</g><use class="land" href="#gb" style="fill:var(--land);stroke:var(--ink);stroke-width:1.6;--len:${Math.ceil(length)}"/></svg>`;
+  return `<svg class="hero-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="--ar:${w} / ${h}" aria-hidden="true" focusable="false"><defs><path id="gb" d="${d}" stroke-linejoin="round"/></defs>${layers}<g class="soundings">${soundings}</g><use class="land-fill" href="#gb" style="fill:var(--land)"/><path class="shore" d="${d}" pathLength="1" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/></svg>`;
 }
 
 // ---------- page parts ----------
@@ -140,7 +134,7 @@ function layout({ title, description, rel, body, canonical }) {
 <link rel="canonical" href="${esc(canonical)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta name="theme-color" content="#10293A">
+<meta name="theme-color" content="#023C40">
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -220,7 +214,7 @@ function home() {
     </div>
     <figure class="hero-map">
       ${grandBahamaMap()}
-      <figcaption>Grand Bahama, 26°32′N 78°42′W</figcaption>
+      <figcaption>Grand Bahama, 26°32′N 78°42′W <span class="credit">· outline from <a href="https://simplemaps.com">Simplemaps</a></span></figcaption>
     </figure>
   </div>
 </section>`;

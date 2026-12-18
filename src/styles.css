@@ -1,19 +1,21 @@
-/* Chart-paper portfolio. Colors and type come from nautical charts:
-   navy ink for lines and text, teal for channels and links, pale shoals, buff land. */
+/* Chart-paper portfolio. Palette: Dark Teal #023C40, Brick Ember #C20114,
+   Dusty Mauve #827081 and Light Cyan #E1FAF9. Teal is the ink, light cyan the paper,
+   ember only marks links, buttons and small accents (like a red buoy), and mauve is
+   used for lines, with a darker mauve for small muted text. */
 :root {
-  --paper: #F2F5F3;
+  --paper: #E1FAF9;
   --white: #FFFFFF;
-  --ink: #10293A;
-  --muted: #45596A;
-  --channel: #0A666C;
-  --channel-dark: #074A4F;
-  --contour: #8DB4B8;
-  --deep: #F2F5F3;
-  --mid: #DCEFEC;
-  --shoal: #BFE3DD;
-  --shoal-2: #A3D6CE;
-  --land: #E9DBA8;
-  --rule: rgba(16, 41, 58, 0.18);
+  --ink: #023C40;
+  --muted: #6E5D6D; /* Dusty Mauve, darkened to pass AA for small text */
+  --channel: #C20114; /* Brick Ember: links, buttons, accents */
+  --channel-dark: #8E000E;
+  --contour: #827081; /* Dusty Mauve: lines only */
+  --deep: #E1FAF9;
+  --mid: #C6EFEC;
+  --shoal: #A5DEDB;
+  --shoal-2: #84CBC8;
+  --land: #EEE6EC;
+  --rule: rgba(2, 60, 64, 0.2);
 
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -80,7 +82,7 @@ main:focus, section:focus { outline: none; }
 /* ---------- header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 5;
-  background: rgba(242, 245, 243, 0.94);
+  background: rgba(225, 250, 249, 0.94);
   border-bottom: 1px solid var(--rule);
   backdrop-filter: blur(6px);
 }
@@ -114,29 +116,35 @@ main:focus, section:focus { outline: none; }
   .hero { padding: var(--space-5) 0; min-height: min(80vh, 44rem); display: flex; align-items: center; }
   .hero-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); gap: var(--space-4); }
 }
+.hero-text { position: relative; z-index: 1; min-width: 0; }
 .hero-text > * { max-width: 34rem; }
 .hero h1 { margin-bottom: var(--space-2); }
 .role { font-weight: 600; font-size: 1.125rem; margin-bottom: var(--space-1); }
 .tagline { font-size: clamp(1.1875rem, 2.4vw, 1.4375rem); line-height: 1.5; }
 
-.hero-map { margin: 0; }
-.hero-chart { width: 100%; height: auto; display: block; overflow: visible; }
-.hero-chart .soundings { font: italic 22px var(--serif); fill: #5C7380; }
+.hero-map { margin: 0; min-width: 0; }
+/* The chart keeps its own box: width and height attributes plus aspect-ratio give it a
+   fixed shape in every browser, and overflow is clipped so nothing can spill onto the name. */
+.hero-chart { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); overflow: hidden; }
+.hero-chart .soundings { font: italic 22px var(--serif); fill: var(--muted); }
 .hero-map figcaption {
   font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--muted);
   text-align: right; margin-top: 0.25rem;
 }
+.hero-map .credit { font-family: var(--sans); font-style: normal; font-size: 0.875rem; }
 
-/* The shore draws in, then the shallow bands appear around it. The only motion on the site. */
+/* The shore draws in, then the shallow bands appear around it. The only motion on the site.
+   The land path has pathLength="1", so a dash of 1 always covers the whole shore. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-chart .land {
-    stroke-dasharray: var(--len); stroke-dashoffset: var(--len); fill-opacity: 0;
-    animation: shore 1.8s cubic-bezier(.4, 0, .2, 1) forwards;
+  .hero-chart .shore {
+    stroke-dasharray: 1 1; stroke-dashoffset: 1;
+    animation: shore 2s cubic-bezier(.4, 0, .2, 1) 0.2s forwards;
   }
-  .hero-chart .band { opacity: 0; animation: band 0.7s ease-out forwards; animation-delay: calc(1.2s + (4 - var(--i)) * 0.12s); }
-  .hero-chart .soundings { opacity: 0; animation: band 0.7s ease-out 2s forwards; }
-  @keyframes shore { 70% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
-  @keyframes band { to { opacity: 1; } }
+  .hero-chart .land-fill { opacity: 0; animation: fade 0.6s ease-out 1.6s forwards; }
+  .hero-chart .band { opacity: 0; animation: fade 0.7s ease-out forwards; animation-delay: calc(1.8s + (4 - var(--i)) * 0.12s); }
+  .hero-chart .soundings { opacity: 0; animation: fade 0.7s ease-out 2.6s forwards; }
+  @keyframes shore { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
 }
 
 /* ---------- sections ---------- */
@@ -193,7 +201,7 @@ main:focus, section:focus { outline: none; }
 
 /* ---------- contact ---------- */
 .contact { background: var(--ink); color: var(--white); }
-.contact .section-lead { color: #D3DEE3; }
+.contact .section-lead { color: var(--paper); }
 .contact-list { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: 0.75rem; max-width: 40rem; }
 .contact-list a {
   display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: baseline;
@@ -201,9 +209,9 @@ main:focus, section:focus { outline: none; }
   color: var(--white); text-decoration: none; font-size: clamp(1.125rem, 2.6vw, 1.5rem);
   overflow-wrap: anywhere;
 }
-.contact-list a:hover { color: var(--shoal); text-decoration: underline; }
-.contact-list .label { font-size: 1rem; font-weight: 600; color: #D3DEE3; min-width: 5.5rem; }
-.contact :focus-visible { outline-color: var(--shoal); }
+.contact-list a:hover { color: var(--paper); text-decoration: underline; }
+.contact-list .label { font-size: 1rem; font-weight: 600; color: var(--paper); min-width: 5.5rem; }
+.contact :focus-visible { outline-color: var(--paper); }
 
 /* ---------- project page ---------- */
 .project { padding-top: var(--space-4); padding-bottom: var(--space-5); }
@@ -264,7 +272,7 @@ main:focus, section:focus { outline: none; }
 }
 .stat-list dd {
   margin: 0; font-family: var(--serif); font-style: italic; font-weight: 500;
-  font-size: clamp(2.25rem, 5vw, 3rem); line-height: 1.05; color: var(--channel);
+  font-size: clamp(2.25rem, 5vw, 3rem); line-height: 1.05; color: var(--ink);
 }
 .stat-list dt { font-size: 1rem; line-height: 1.4; color: var(--muted); margin-top: 0.35rem; max-width: 16ch; }
 .stat-langs { font-weight: 600; }
