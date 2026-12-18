@@ -214,7 +214,7 @@ function home() {
     </div>
     <figure class="hero-map">
       ${grandBahamaMap()}
-      <figcaption>Grand Bahama, 26°32′N 78°42′W <span class="credit">· outline from <a href="https://simplemaps.com">Simplemaps</a></span></figcaption>
+      <figcaption>Grand Bahama, 26°32′N 78°42′W</figcaption>
     </figure>
   </div>
 </section>`;

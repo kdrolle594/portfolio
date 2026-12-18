@@ -131,7 +131,6 @@ main:focus, section:focus { outline: none; }
   font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--muted);
   text-align: right; margin-top: 0.25rem;
 }
-.hero-map .credit { font-family: var(--sans); font-style: normal; font-size: 0.875rem; }
 
 /* The shore draws in, then the shallow bands appear around it. The only motion on the site.
    The land path has pathLength="1", so a dash of 1 always covers the whole shore. */
