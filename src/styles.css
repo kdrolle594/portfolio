@@ -108,50 +108,35 @@ main:focus, section:focus { outline: none; }
 .button.primary:hover { background: var(--channel); border-color: var(--channel); color: var(--white); }
 
 /* ---------- hero ---------- */
-.hero {
-  position: relative; overflow: hidden;
-  padding: var(--space-5) 0 var(--space-6);
-  border-bottom: 1px solid var(--rule);
-  min-height: min(88vh, 46rem);
-  display: flex; align-items: center;
+.hero { padding: var(--space-4) 0 var(--space-4); border-bottom: 1px solid var(--rule); }
+.hero-grid { display: grid; gap: var(--space-3); align-items: center; }
+@media (min-width: 64rem) {
+  .hero { padding: var(--space-5) 0; min-height: min(80vh, 44rem); display: flex; align-items: center; }
+  .hero-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr); gap: var(--space-4); }
 }
-.hero-chart {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  --contour: #9CC0C3;
-}
-.hero-chart .soundings { font: italic 18px var(--serif); fill: #5C7380; }
-.hero-inner { position: relative; }
-.hero-inner > * { max-width: 34rem; }
-.hero h1 { margin-bottom: var(--space-2); text-shadow: 0 0 18px var(--paper), 0 0 6px var(--paper); }
+.hero-text > * { max-width: 34rem; }
+.hero h1 { margin-bottom: var(--space-2); }
 .role { font-weight: 600; font-size: 1.125rem; margin-bottom: var(--space-1); }
 .tagline { font-size: clamp(1.1875rem, 2.4vw, 1.4375rem); line-height: 1.5; }
-.role, .tagline {
-  background: rgba(242, 245, 243, 0.86);
-  box-decoration-break: clone; -webkit-box-decoration-break: clone;
-  padding: 0.05em 0.3em; margin-left: -0.3em; display: inline;
-}
-.hero-inner .role, .hero-inner .tagline { display: table; }
-.coords {
-  position: absolute; right: 1.25rem; bottom: 1rem; margin: 0;
+
+.hero-map { margin: 0; }
+.hero-chart { width: 100%; height: auto; display: block; overflow: visible; }
+.hero-chart .soundings { font: italic 22px var(--serif); fill: #5C7380; }
+.hero-map figcaption {
   font-family: var(--serif); font-style: italic; font-size: 1rem; color: var(--muted);
+  text-align: right; margin-top: 0.25rem;
 }
 
-/* Contours draw in once on load. The only motion on the site. */
+/* The shore draws in, then the shallow bands appear around it. The only motion on the site. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-chart .contour {
-    stroke-dasharray: 3200; stroke-dashoffset: 3200;
-    animation: draw 2.4s cubic-bezier(.4, 0, .2, 1) forwards;
-    animation-delay: calc(var(--i) * 0.12s);
-    fill-opacity: 0;
+  .hero-chart .land {
+    stroke-dasharray: var(--len); stroke-dashoffset: var(--len); fill-opacity: 0;
+    animation: shore 1.8s cubic-bezier(.4, 0, .2, 1) forwards;
   }
-  @keyframes draw { 60% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
-}
-
-/* On small screens the chart sits below the text instead of behind it. */
-@media (max-width: 47.99rem) {
-  .hero { flex-direction: column; align-items: stretch; min-height: 0; padding: var(--space-4) 0 0; }
-  .hero-chart { position: relative; order: 2; height: 15rem; margin-top: var(--space-4); border-top: 1px solid var(--rule); }
-  .coords { bottom: 0.75rem; }
+  .hero-chart .band { opacity: 0; animation: band 0.7s ease-out forwards; animation-delay: calc(1.2s + (4 - var(--i)) * 0.12s); }
+  .hero-chart .soundings { opacity: 0; animation: band 0.7s ease-out 2s forwards; }
+  @keyframes shore { 70% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
+  @keyframes band { to { opacity: 1; } }
 }
 
 /* ---------- sections ---------- */

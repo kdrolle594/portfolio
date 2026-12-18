@@ -94,6 +94,40 @@ function coverSvg(slug) {
     .replace('<g class="soundings">', '<g font-family="Georgia, serif" font-style="italic" font-size="15" fill="#5C7380">');
 }
 
+// Grand Bahama from real coastline data (Natural Earth 1:10m), drawn as a depth chart.
+// The shallow bands are the coastline stroked at growing widths, so they follow the real shore.
+function grandBahamaMap() {
+  const gb = JSON.parse(readFileSync(join(root, 'data/grand-bahama.json'), 'utf8'));
+  const lat0 = 26.65 * Math.PI / 180;
+  const all = gb.rings.flat();
+  const minLon = Math.min(...all.map((p) => p[0])), maxLat = Math.max(...all.map((p) => p[1]));
+  const maxLon = Math.max(...all.map((p) => p[0])), minLat = Math.min(...all.map((p) => p[1]));
+  const S = 1000 / ((maxLon - minLon) * Math.cos(lat0));
+  const pad = 130;
+  const X = (lon) => pad + (lon - minLon) * Math.cos(lat0) * S;
+  const Y = (lat) => pad + (maxLat - lat) * S;
+  const w = Math.round(X(maxLon) + pad), h = Math.round(Y(minLat) + pad);
+  let length = 0;
+  const d = gb.rings.map((r) => r.map((p, i) => {
+    if (i) length += Math.hypot(X(p[0]) - X(r[i - 1][0]), Y(p[1]) - Y(r[i - 1][1]));
+    return `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`;
+  }).join('') + 'Z').join('');
+  // Outer to inner: [band width, band fill]. A thin line marks the edge of each band.
+  const bands = [[220, 'var(--paper)'], [160, 'var(--paper)'], [110, 'var(--mid)'], [66, 'var(--shoal)'], [30, 'var(--shoal-2)']];
+  const layers = bands.map(([bw, fill], i) =>
+    `<g class="band" style="--i:${i}"><use href="#gb" style="fill:${fill};stroke:var(--contour);stroke-width:${bw + 2}"/><use href="#gb" style="fill:${fill};stroke:${fill};stroke-width:${bw}"/></g>`
+  ).join('');
+  // Soundings: a few depths north and south of the island, deeper further out.
+  const marks = [[-78.85, 1, 34], [-78.55, -1, 72], [-78.3, 1, 96], [-78.1, -1, 50], [-78.75, -1, 100], [-78.4, 1, 46]];
+  const soundings = marks.map(([lon, side, off]) => {
+    const near = all.filter((p) => Math.abs(p[0] - lon) < 0.04).map((p) => Y(p[1]));
+    const edge = side > 0 ? Math.min(...near) : Math.max(...near);
+    const y = edge - side * off;
+    return `<text x="${X(lon).toFixed(0)}" y="${y.toFixed(0)}">${Math.round(off / 9)}</text>`;
+  }).join('');
+  return `<svg class="hero-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><defs><path id="gb" d="${d}" stroke-linejoin="round"/></defs>${layers}<g class="soundings">${soundings}</g><use class="land" href="#gb" style="fill:var(--land);stroke:var(--ink);stroke-width:1.6;--len:${Math.ceil(length)}"/></svg>`;
+}
+
 // ---------- page parts ----------
 function layout({ title, description, rel, body, canonical }) {
   return `<!doctype html>
@@ -174,17 +208,21 @@ function contactLinks() {
 // ---------- home ----------
 function home() {
   const hero = `<section class="hero" aria-labelledby="hero-title">
-  ${chart({ seed: 'grand-bahama', w: 1200, h: 620, cx: 820, cy: 300, size: 230, stretch: 2.3, rings: 9, className: 'hero-chart' })}
-  <div class="wrap hero-inner">
-    <h1 id="hero-title">${esc(site.name)}</h1>
-    <p class="role">${esc(site.title)}, ${esc(site.location)}</p>
-    <p class="tagline">${esc(site.tagline)}</p>
-    <p class="actions">
-      <a class="button primary" href="#projects">View projects</a>
-      <a class="button" href="#contact">Get in touch</a>
-    </p>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1 id="hero-title">${esc(site.name)}</h1>
+      <p class="role">${esc(site.title)}, ${esc(site.location)}</p>
+      <p class="tagline">${esc(site.tagline)}</p>
+      <p class="actions">
+        <a class="button primary" href="#projects">View projects</a>
+        <a class="button" href="#contact">Get in touch</a>
+      </p>
+    </div>
+    <figure class="hero-map">
+      ${grandBahamaMap()}
+      <figcaption>Grand Bahama, 26°32′N 78°42′W</figcaption>
+    </figure>
   </div>
-  <p class="coords" aria-hidden="true">26°32′N 78°42′W</p>
 </section>`;
 
   const st = site.stats;
