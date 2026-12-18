@@ -350,4 +350,4 @@ const weak = projects.filter((p) => p.readme === 'weak').map((p) => `${p.name}${
 console.log(`Built ${projects.length} project pages into dist/.`);
 if (missing.length) console.log(`README missing: ${missing.join(', ')}`);
 if (weak.length) console.log(`README weak: ${weak.join('; ')}`);
-if (!site.contact.email || !site.contact.linkedin) console.log('Contact: add your email and LinkedIn link in data/projects.json to show them.');
+if (!site.contact.email) console.log('Contact: add your email in data/projects.json to show it.');

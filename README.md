@@ -50,7 +50,7 @@ The build stops with a clear message if a project is missing a required field, u
 
 ## Contact details
 
-Set `site.contact.email` and `site.contact.linkedin` in `data/projects.json`. Empty values are left off the page.
+Set `site.contact.email` and `site.contact.github` in `data/projects.json`. To add another link later, such as LinkedIn, add a `linkedin` URL there. Empty or missing values are left off the page.
 
 ## 2026 in numbers
 
