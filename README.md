@@ -1,0 +1,52 @@
+# Portfolio
+
+My developer portfolio: the projects I built in 2026, with what each one does, the problem it solves, its tech stack and links.
+
+Live site: https://kdrolle594.github.io/
+
+## How it works
+
+- All content lives in one file: [`data/projects.json`](data/projects.json).
+- `scripts/build.mjs` turns that file into plain HTML pages in `dist/`. It has no dependencies and the pages ship with no JavaScript.
+- Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and publishes it to GitHub Pages.
+
+## Run it locally
+
+Needs Node.js 20 or newer.
+
+```bash
+node scripts/build.mjs
+python3 -m http.server -d dist 8000   # then open http://localhost:8000
+```
+
+## Add a project
+
+Add an object to the `projects` list in `data/projects.json`:
+
+```json
+{
+  "slug": "my-new-app",
+  "name": "My New App",
+  "category": "business",
+  "summary": "One line on what it is.",
+  "problem": "Two or three sentences on the problem it solves.",
+  "features": ["First feature", "Second feature"],
+  "stack": ["Vue 3", "Supabase"],
+  "repo": "https://github.com/kdrolle594/my-new-app",
+  "live": "https://example.com",
+  "screenshot": null,
+  "screenshotAlt": "",
+  "readme": "good"
+}
+```
+
+- `category` must match an `id` in `categories` (`business`, `farming`, `devices`, `games`), or add a new category there.
+- `live`, `repo` and `screenshot` can be `null`. Use `liveLabel` to change the demo button text and `repoNote` to explain a private repo.
+- To use a real screenshot, put the image in `public/images/` (a 1280 × 800 WebP or JPEG works well) and set `"screenshot": "images/my-new-app.webp"` with a short `screenshotAlt` describing it. Without one, the site draws a chart-style cover for the project.
+- `readme` is for your own tracking (`good`, `weak` or `missing`). The build prints the projects that still need README work.
+
+The build stops with a clear message if a project is missing a required field, uses an unknown category, or points to a screenshot file that isn't there.
+
+## Contact details
+
+Set `site.contact.email` and `site.contact.linkedin` in `data/projects.json`. Empty values are left off the page.

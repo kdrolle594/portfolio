@@ -1,0 +1,440 @@
+{
+  "site": {
+    "name": "Demeko",
+    "title": "Software developer",
+    "tagline": "I build practical software for life on Grand Bahama: shops, farms, maps and games.",
+    "location": "Grand Bahama, The Bahamas",
+    "bio": [
+      "I'm a developer based on Grand Bahama, The Bahamas. Most of what I build starts with a problem close to home: a restaurant that needs online orders, grocery prices that change every week, and food that's hard to grow in island soil.",
+      "This year I shipped web apps for businesses and farmers, a desktop companion for my smartwatch, crop disease models, and a multiplayer sailing game set in Bahamian waters."
+    ],
+    "skills": [
+      {
+        "group": "Languages",
+        "items": [
+          "JavaScript",
+          "TypeScript",
+          "Python",
+          "C#",
+          "SQL",
+          "HTML and CSS"
+        ]
+      },
+      {
+        "group": "Frontend",
+        "items": [
+          "Vue 3",
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Vuetify",
+          "Pinia",
+          "Leaflet",
+          "Chart.js",
+          "ApexCharts"
+        ]
+      },
+      {
+        "group": "Backend and data",
+        "items": [
+          "Node.js",
+          "Express",
+          "Socket.io",
+          "FastAPI",
+          "Supabase",
+          "PostgreSQL",
+          "MySQL",
+          "Firebase",
+          "Cloudflare Workers"
+        ]
+      },
+      {
+        "group": "Machine learning and devices",
+        "items": [
+          "PyTorch",
+          "ONNX",
+          "Bluetooth LE",
+          "Claude API"
+        ]
+      },
+      {
+        "group": "Games",
+        "items": [
+          "Unity 6",
+          "FishNet",
+          "Blender"
+        ]
+      },
+      {
+        "group": "Shipping",
+        "items": [
+          "GitHub Actions",
+          "GitHub Pages",
+          "Vercel",
+          "Auth0"
+        ]
+      }
+    ],
+    "contact": {
+      "email": "",
+      "github": "https://github.com/kdrolle594",
+      "linkedin": ""
+    },
+    "baseUrl": "https://kdrolle594.github.io"
+  },
+  "categories": [
+    {
+      "id": "business",
+      "name": "Business and community",
+      "intro": "Tools for local shops, shoppers and lenders."
+    },
+    {
+      "id": "farming",
+      "name": "Farming and land",
+      "intro": "Software for growing food in island conditions."
+    },
+    {
+      "id": "devices",
+      "name": "Devices and live data",
+      "intro": "Apps that talk to hardware and live feeds."
+    },
+    {
+      "id": "games",
+      "name": "Games",
+      "intro": "Multiplayer games, from the browser to Unity."
+    }
+  ],
+  "projects": [
+    {
+      "slug": "popnic-pos",
+      "name": "PopNic POS",
+      "category": "business",
+      "summary": "Restaurant point of sale with online ordering, a kitchen display and live delivery tracking.",
+      "problem": "A small restaurant in Eight Mile Rock was taking orders by phone and paper. PopNic POS puts the till, the kitchen queue, customer ordering and delivery drivers in one system, so orders move from the customer to the kitchen to the driver without being written down twice.",
+      "features": [
+        "POS terminal for staff to ring up orders",
+        "Kitchen display that updates in real time as orders move from pending to ready",
+        "Customer portal with menu, cart and live driver tracking on a map",
+        "Store hours with admin switches for online ordering and breakfast",
+        "Role-based access for customers, drivers, cashiers, kitchen staff, managers and admins through Auth0",
+        "Inventory, menu, loyalty program and sales reports"
+      ],
+      "stack": [
+        "Vue 3",
+        "Vite",
+        "Tailwind CSS",
+        "Express",
+        "Socket.io",
+        "Supabase Postgres",
+        "Auth0",
+        "Leaflet",
+        "Chart.js"
+      ],
+      "repo": "https://github.com/kdrolle594/PopNicPOS",
+      "live": "https://kdrolle594.github.io/PopNicPOS/",
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "good"
+    },
+    {
+      "slug": "pricebook",
+      "name": "PriceBook",
+      "category": "business",
+      "summary": "Reads supermarket flyers and shows which sales are really the lowest price.",
+      "problem": "Flyer prices change every week and a \"sale\" isn't always a good deal. PriceBook keeps every flyer price with its sale dates, so shoppers can see what an item has really cost across weeks and stores.",
+      "features": [
+        "Scan a flyer photo and Claude pulls out every item, price and sale date",
+        "Review screen to fix names, prices and photos before anything is saved",
+        "Shelf check verdict that shows where today's price sits against the lowest and highest seen",
+        "Price history chart per store, with tags like \"ends in 3 days\"",
+        "Guest browsing, with scanning and editing limited to admins by row-level security",
+        "JSON backup and restore"
+      ],
+      "stack": [
+        "Vue 3",
+        "Vite",
+        "Supabase",
+        "PostgreSQL",
+        "Edge Functions",
+        "Claude API"
+      ],
+      "repo": "https://github.com/kdrolle594/PriceBook",
+      "live": "https://price-book-gamma.vercel.app",
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "weak",
+      "readmeNote": "The README calls the app Shelf Check while the repo is PriceBook. Pick one name."
+    },
+    {
+      "slug": "fiscal-farm",
+      "name": "Fiscal Farm",
+      "category": "business",
+      "summary": "Farm loan and finance app with its own workspace for farmers, cooperatives and banks.",
+      "problem": "Farmers, cooperatives and banks usually track loans in separate spreadsheets. Fiscal Farm gives each role one place to list farms, publish loan programs, apply for loans and follow each application.",
+      "features": [
+        "Separate dashboards for farmers, cooperatives, banks and admins",
+        "Loan programs that banks publish and farmers browse and apply to",
+        "Application tracking from submission to decision",
+        "Farm and cooperative records with create and edit forms",
+        "Finance charts with ApexCharts",
+        "Interface in English, Spanish and French"
+      ],
+      "stack": [
+        "Vue 3",
+        "TypeScript",
+        "Vite",
+        "Vuetify",
+        "Pinia",
+        "Vue Router",
+        "ApexCharts"
+      ],
+      "repo": "https://github.com/kdrolle594/FiscalFarmFrontend",
+      "live": "https://fiscal-farm-frontend.vercel.app",
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "weak",
+      "readmeNote": "The README is still the default Vue and Vite template text."
+    },
+    {
+      "slug": "planted",
+      "name": "Planted",
+      "category": "farming",
+      "summary": "Offline phone app for growing food in The Bahamas, with fruit tracking and crop disease models.",
+      "problem": "Growers on the islands often have weak signal in the field and little local guidance. Planted works offline, tracks each fruit from flower to harvest, and is training its own models to spot ripeness and crop disease from a photo.",
+      "features": [
+        "Fruit tracker: photograph a fruit, pick its stage and get days to harvest",
+        "Today list with reminders for what to check or pick",
+        "Works offline as an installable PWA, with all data on the phone",
+        "Crop facts for stages and day ranges kept as one file per crop",
+        "Training pipeline for fruit stage and plant disease models, run on a free Colab GPU",
+        "Tested end to end, with the app and model code each under test"
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite PWA",
+        "Dexie",
+        "Python",
+        "PyTorch",
+        "timm",
+        "ONNX"
+      ],
+      "repo": "https://github.com/kdrolle594/planted",
+      "live": null,
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "good"
+    },
+    {
+      "slug": "hydroman",
+      "name": "HydroMan",
+      "category": "farming",
+      "summary": "Dashboard for running a passive hydroponic farm, zone by zone.",
+      "problem": "A Kratky hydroponic farm with up to 20 zones is hard to watch by walking the rows. HydroMan shows each zone's readings, crop cycle and alerts on one screen, designed to take live data from ESP32 sensors.",
+      "features": [
+        "Farm dashboard with a card and sparkline for each zone",
+        "Zone detail with a plant diagram and current readings",
+        "Crop cycle tracking for cucumbers, tomatoes and peppers",
+        "Nutrient recipes and alert list",
+        "User and settings admin screens",
+        "Deploys to GitHub Pages with GitHub Actions"
+      ],
+      "stack": [
+        "Vue 3",
+        "Vite",
+        "Pinia",
+        "Vue Router",
+        "GitHub Actions"
+      ],
+      "repo": "https://github.com/kdrolle594/HydroMan",
+      "live": "https://kdrolle594.github.io/HydroMan/",
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "missing"
+    },
+    {
+      "slug": "functional-field-fabricator",
+      "name": "Functional Field Fabricator",
+      "category": "farming",
+      "summary": "Generates realistic mock farm fields as GeoJSON and draws them on a map.",
+      "problem": "Farm and land apps need believable field data for testing, and drawing polygons by hand is slow. This tool places as many fields as you ask for inside any map area, kept on land and never overlapping.",
+      "features": [
+        "Choose a map area, field count and farm size, then generate",
+        "Fields are clipped to real land shapes from Natural Earth",
+        "Spatial index keeps fields from overlapping",
+        "Every field carries crop, soil, irrigation, area and farmer properties",
+        "Crop-colored map with a legend and generation stats",
+        "Download the result as a GeoJSON file"
+      ],
+      "stack": [
+        "Vue 3",
+        "Vite",
+        "Tailwind CSS",
+        "Leaflet",
+        "Turf.js",
+        "Pinia"
+      ],
+      "repo": "https://github.com/kdrolle594/Functional-Field-Fabricator",
+      "live": null,
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "good"
+    },
+    {
+      "slug": "cmf-desk",
+      "name": "CMF Desk",
+      "category": "devices",
+      "summary": "Windows companion app for the CMF Watch 3 Pro, built without the phone app.",
+      "problem": "The watch is made to pair with a phone, so a laptop can't use it. CMF Desk talks to the watch over Bluetooth from Windows, so notifications, music, health data and even presentations run from the wrist at a desk.",
+      "features": [
+        "Pairs and reconnects over Bluetooth LE, with keys stored locally",
+        "Sends Windows notifications to the watch",
+        "Watch buttons control PC music and move presentation slides",
+        "Health sync for steps, heart rate, blood oxygen, sleep and stress, kept only on the PC",
+        "Curl counter that counts dumbbell reps from the watch's motion sensor",
+        "Approve or deny Claude Code prompts from the watch"
+      ],
+      "stack": [
+        "Python",
+        "Bleak",
+        "FastAPI",
+        "WebSockets",
+        "PWA",
+        "SQLite"
+      ],
+      "repo": "https://github.com/kdrolle594/cmf-desk",
+      "live": null,
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "good"
+    },
+    {
+      "slug": "nba-live-hub",
+      "name": "NBA Live Hub",
+      "category": "devices",
+      "summary": "Live NBA scores, box scores and player stat cards in an installable web app.",
+      "problem": "Following several games at once means jumping between pages. NBA Live Hub puts every game of the night on one board, with box scores and player history a tap away.",
+      "features": [
+        "Scoreboard for any date, with live game clocks",
+        "Tonight's top performers in points, rebounds, assists, steals and blocks",
+        "Full box scores and team stats for each game",
+        "Player cards with season stats, career averages and awards",
+        "Cloudflare Worker that proxies the live data feed",
+        "Installable PWA with offline shell"
+      ],
+      "stack": [
+        "JavaScript",
+        "HTML and CSS",
+        "Cloudflare Workers",
+        "PWA"
+      ],
+      "repo": "https://github.com/kdrolle594/Live-game-stats",
+      "live": null,
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "missing"
+    },
+    {
+      "slug": "skyclock",
+      "name": "SkyClock",
+      "category": "devices",
+      "summary": "A clock whose sky matches the time and weather where you are.",
+      "problem": "A plain clock says nothing about the day outside. SkyClock finds your location, reads the local weather and draws a sky with the right sun, moon, cloud, rain, snow and wind.",
+      "features": [
+        "Finds your location or lets you search any city",
+        "Live weather from Open-Meteo, no account needed",
+        "Sky color, sun and moon follow the local time",
+        "Animated rain, snow, clouds and wind",
+        "Wind direction and speed indicator"
+      ],
+      "stack": [
+        "JavaScript",
+        "HTML and CSS",
+        "Open-Meteo API"
+      ],
+      "repo": "https://github.com/kdrolle594/SkyClock",
+      "live": "https://kdrolle594.github.io/SkyClock/",
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "missing"
+    },
+    {
+      "slug": "tides-of-the-archipelago",
+      "name": "Tides of the Archipelago",
+      "category": "games",
+      "summary": "Multiplayer sailing game across 21 Bahamian islands with real coastlines.",
+      "problem": "Few games are set in The Bahamas, and fewer use its real islands, history and voice. Tides lets friends captain a sloop together, read the wind, fish, fight, trade at Port Nassau and go ashore on foot.",
+      "features": [
+        "Online co-op sailing with host and client multiplayer",
+        "Wind, day and night, and weather that change how you sail",
+        "Fishing, skills, trading and an economy at Port Nassau",
+        "Ship combat with shot types and elevation",
+        "Shore Mode: walk, fight and carry loot on New Providence",
+        "Playtest builds for Windows published regularly"
+      ],
+      "stack": [
+        "Unity 6",
+        "C#",
+        "URP",
+        "FishNet",
+        "UI Toolkit",
+        "Blender"
+      ],
+      "repo": null,
+      "repoNote": "Source is private. Playtest builds are public.",
+      "live": "https://gitlab.com/kdrolle594-group/tides-releases/-/releases",
+      "liveLabel": "Download the playtest",
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "good"
+    },
+    {
+      "slug": "type-racer",
+      "name": "Type Racer",
+      "category": "games",
+      "summary": "Real-time 1v1 typing race with a retro terminal look.",
+      "problem": "Typing practice is dull alone. Type Racer puts two players in a room to race the same text, with live speed and accuracy for both.",
+      "features": [
+        "Create or join a room and ready up",
+        "Synced countdown so both players start together",
+        "Live words per minute, accuracy and progress for each player",
+        "Rooms clean up when a player leaves",
+        "No server to run: Firebase handles the real-time data"
+      ],
+      "stack": [
+        "JavaScript",
+        "HTML and CSS",
+        "Firebase Realtime Database"
+      ],
+      "repo": "https://github.com/kdrolle594/typing-game",
+      "live": null,
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "good"
+    },
+    {
+      "slug": "tetris-five-player",
+      "name": "Tetris: 5 Player Edition",
+      "category": "games",
+      "summary": "Browser block-stacking game with marathon, time attack and five-player rooms.",
+      "problem": "Most browser versions are single player. This one adds rooms for up to five people and an online high score board.",
+      "features": [
+        "Marathon and time attack modes",
+        "Multiplayer rooms for up to five players with a join code",
+        "Host starts the match for everyone",
+        "Online high scores for each mode",
+        "Runs in one HTML file with Firebase for the shared data"
+      ],
+      "stack": [
+        "JavaScript",
+        "HTML and CSS",
+        "Firebase Realtime Database"
+      ],
+      "repo": "https://github.com/kdrolle594/tetris-game",
+      "live": null,
+      "screenshot": null,
+      "screenshotAlt": "",
+      "readme": "missing"
+    }
+  ]
+}
