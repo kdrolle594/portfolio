@@ -309,9 +309,9 @@ function notFound() {
   return layout({
     title: `Page not found, ${site.name}`,
     description: 'This page does not exist.',
-    rel: '/',
+    rel: new URL(site.baseUrl + '/').pathname,
     canonical: site.baseUrl + '/404.html',
-    body: `<section class="section wrap prose"><h1>This page isn't here</h1><p>The link may be old or mistyped. <a href="/">Go to the home page</a> to see all projects.</p></section>`,
+    body: `<section class="section wrap prose"><h1>This page isn't here</h1><p>The link may be old or mistyped. <a href="${new URL(site.baseUrl + '/').pathname}">Go to the home page</a> to see all projects.</p></section>`,
   });
 }
 

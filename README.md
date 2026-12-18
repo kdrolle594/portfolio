@@ -2,12 +2,13 @@
 
 My developer portfolio: the projects I built in 2026, with what each one does, the problem it solves, its tech stack and links.
 
-Live site: https://kdrolle594.github.io/
+Live site: https://kdrolle594.github.io/portfolio/
 
 ## How it works
 
 - All content lives in one file: [`data/projects.json`](data/projects.json).
 - `scripts/build.mjs` turns that file into plain HTML pages in `dist/`. It has no dependencies and the pages ship with no JavaScript.
+- `site.baseUrl` must match where the site lives (now `https://kdrolle594.github.io/portfolio`). Pages use relative links, so only the 404 page and canonical links depend on it.
 - Every push to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and publishes it to GitHub Pages.
 
 ## Run it locally
