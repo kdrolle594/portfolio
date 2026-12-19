@@ -5,7 +5,7 @@
     "tagline": "I build practical software for life on Grand Bahama: shops, farms, maps and games.",
     "location": "Grand Bahama, The Bahamas",
     "bio": [
-      "I'm a software developer on Grand Bahama, The Bahamas, and most of what I build starts with a problem close to home. A restaurant in Eight Mile Rock was taking orders on paper, so I built it a point-of-sale system with online ordering and delivery tracking. Supermarket prices here change every week, so I made an app that shows which sales are really the best deal. Growers on the island often work with weak signal and little local guidance, so I built an offline garden app, a hydroponic farm dashboard and a loan app for farmers.",
+      "I'm a software developer on Grand Bahama, The Bahamas, and most of what I build starts with a problem close to home. A restaurant in Eight Mile Rock was taking orders on paper, so I built it a point-of-sale system with online ordering and delivery tracking. Stores label plenty of items as on sale when the price is no lower than usual, so I made an app that reads supermarket sale flyers and compares each sale with that item's past sale prices, so shoppers know when a deal is real. Growers on the island often work with weak signal and little local guidance, so I built an offline garden app, a hydroponic farm dashboard and a loan app for farmers.",
       "This year I also wrote a Windows companion app for my smartwatch, trained models that spot crop diseases, and made a multiplayer sailing game across 21 Bahamian islands.",
       "Most of my web work is in JavaScript and TypeScript with Vue 3 or React, backed by Node.js, FastAPI, Supabase and PostgreSQL. I reach for Python and PyTorch for machine learning, C# and Unity 6 for games, and Bluetooth LE when I need to talk to a device. Everything ships through GitHub Actions, GitHub Pages or Vercel."
     ],
@@ -104,8 +104,8 @@
       "slug": "pricebook",
       "name": "PriceBook",
       "category": "business",
-      "summary": "Reads supermarket flyers and shows which sales are really the lowest price.",
-      "problem": "Flyer prices change every week and a \"sale\" isn't always a good deal. PriceBook keeps every flyer price with its sale dates, so shoppers can see what an item has really cost across weeks and stores.",
+      "summary": "Reads supermarket sale flyers and compares each sale with past sales, so you can spot a real deal.",
+      "problem": "A \"sale\" tag doesn't always mean a lower price; sometimes it's just the regular price with a sale label. PriceBook pulls every item, price and sale date out of store flyers and compares each new sale with that item's past sale prices, so shoppers can tell a real deal from a relabelled regular price.",
       "features": [
         "Scan a flyer photo and Claude pulls out every item, price and sale date",
         "Review screen to fix names, prices and photos before anything is saved",
