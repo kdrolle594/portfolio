@@ -1,6 +1,6 @@
 # Portfolio
 
-My developer portfolio: the projects I built in 2026, with what each one does, the problem it solves, its tech stack and links.
+My portfolio: the projects I built in 2026 by directing AI coding agents, with what each one does, its tech stack and links.
 
 Live site: https://kdrolle594.github.io/portfolio/
 
@@ -30,7 +30,7 @@ Add an object to the `projects` list in `data/projects.json`:
   "name": "My New App",
   "category": "business",
   "summary": "One line on what it is.",
-  "problem": "Two or three sentences on the problem it solves.",
+  "problem": "Two or three sentences on what it does (shown under \"What it does\"). Describe only what the project actually does.",
   "features": ["First feature", "Second feature"],
   "stack": ["Vue 3", "Supabase"],
   "repo": "https://github.com/kdrolle594/my-new-app",

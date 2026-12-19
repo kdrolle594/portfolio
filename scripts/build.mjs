@@ -259,7 +259,7 @@ ${list.map(card).join('\n')}
   const work = `<section id="projects" class="section work" aria-labelledby="projects-title" tabindex="-1">
   <div class="wrap">
     <h2 id="projects-title">Projects</h2>
-    <p class="section-lead">${projects.length} projects I built this year with AI coding agents. Open any of them for the problem it solves, its features and links.</p>
+    <p class="section-lead">${projects.length} projects I built this year with AI coding agents. Open any of them for what it does, its features and links.</p>
     ${groups}
   </div>
 </section>`;
@@ -304,7 +304,7 @@ function projectPage(p, i) {
   <figure class="project-cover">${coverImg(p, rel, true)}</figure>
   <div class="project-body">
     <section aria-labelledby="problem">
-      <h2 id="problem">The problem</h2>
+      <h2 id="problem">What it does</h2>
       <p>${esc(p.problem)}</p>
     </section>
     <section aria-labelledby="features">
