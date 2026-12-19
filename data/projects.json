@@ -5,75 +5,9 @@
     "tagline": "I build practical software for life on Grand Bahama: shops, farms, maps and games.",
     "location": "Grand Bahama, The Bahamas",
     "bio": [
-      "I'm a developer based on Grand Bahama, The Bahamas. Most of what I build starts with a problem close to home: a restaurant that needs online orders, grocery prices that change every week, and food that's hard to grow in island soil.",
-      "This year I shipped web apps for businesses and farmers, a desktop companion for my smartwatch, crop disease models, and a multiplayer sailing game set in Bahamian waters."
-    ],
-    "skills": [
-      {
-        "group": "Languages",
-        "items": [
-          "JavaScript",
-          "TypeScript",
-          "Python",
-          "C#",
-          "SQL",
-          "HTML and CSS"
-        ]
-      },
-      {
-        "group": "Frontend",
-        "items": [
-          "Vue 3",
-          "React",
-          "Vite",
-          "Tailwind CSS",
-          "Vuetify",
-          "Pinia",
-          "Leaflet",
-          "Chart.js",
-          "ApexCharts"
-        ]
-      },
-      {
-        "group": "Backend and data",
-        "items": [
-          "Node.js",
-          "Express",
-          "Socket.io",
-          "FastAPI",
-          "Supabase",
-          "PostgreSQL",
-          "MySQL",
-          "Firebase",
-          "Cloudflare Workers"
-        ]
-      },
-      {
-        "group": "Machine learning and devices",
-        "items": [
-          "PyTorch",
-          "ONNX",
-          "Bluetooth LE",
-          "Claude API"
-        ]
-      },
-      {
-        "group": "Games",
-        "items": [
-          "Unity 6",
-          "FishNet",
-          "Blender"
-        ]
-      },
-      {
-        "group": "Shipping",
-        "items": [
-          "GitHub Actions",
-          "GitHub Pages",
-          "Vercel",
-          "Auth0"
-        ]
-      }
+      "I'm a software developer on Grand Bahama, The Bahamas, and most of what I build starts with a problem close to home. A restaurant in Eight Mile Rock was taking orders on paper, so I built it a point-of-sale system with online ordering and delivery tracking. Supermarket prices here change every week, so I made an app that shows which sales are really the best deal. Growers on the island often work with weak signal and little local guidance, so I built an offline garden app, a hydroponic farm dashboard and a loan app for farmers.",
+      "This year I also wrote a Windows companion app for my smartwatch, trained models that spot crop diseases, and made a multiplayer sailing game across 21 Bahamian islands.",
+      "Most of my web work is in JavaScript and TypeScript with Vue 3 or React, backed by Node.js, FastAPI, Supabase and PostgreSQL. I reach for Python and PyTorch for machine learning, C# and Unity 6 for games, and Bluetooth LE when I need to talk to a device. Everything ships through GitHub Actions, GitHub Pages or Vercel."
     ],
     "stats": {
       "title": "2026 in numbers",

@@ -232,16 +232,10 @@ function home() {
 </section>` : '';
 
   const about = `<section id="about" class="section about" aria-labelledby="about-title" tabindex="-1">
-  <div class="wrap about-grid">
+  <div class="wrap">
     <div class="prose">
       <h2 id="about-title">About</h2>
       ${site.bio.map((b) => `<p>${esc(b)}</p>`).join('\n      ')}
-    </div>
-    <div class="skills">
-      <h3>Skills from my repos</h3>
-      <dl>
-        ${site.skills.map((s) => `<div><dt>${esc(s.group)}</dt><dd>${esc(s.items.join(', '))}</dd></div>`).join('\n        ')}
-      </dl>
     </div>
   </div>
 </section>`;
