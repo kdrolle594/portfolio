@@ -259,7 +259,7 @@ ${list.map(card).join('\n')}
   const work = `<section id="projects" class="section work" aria-labelledby="projects-title" tabindex="-1">
   <div class="wrap">
     <h2 id="projects-title">Projects</h2>
-    <p class="section-lead">${projects.length} projects I worked on this year. Open any of them for the problem it solves, its features and links.</p>
+    <p class="section-lead">${projects.length} projects I built this year with AI coding agents. Open any of them for the problem it solves, its features and links.</p>
     ${groups}
   </div>
 </section>`;
